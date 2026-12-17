@@ -6,6 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.5.0.0] — 2026-12-17
+
+### Changed
+
+- **`ChartSeriesRichRelationalModel`** now exposes a `Color` property: the
+  series color as a hex string (`#RRGGBB`). The primary constructor takes an
+  additional `IString color` parameter after `lineType`, and the copy
+  constructor carries `Color` over from the source model. Requires
+  `Pure.Chart.RichRelationalModel.Abstractions` 0.1.0-preview.6.0.0.
+
 ## [0.1.0-preview.4.1.0] — 2026-11-11
 
 ### Added
