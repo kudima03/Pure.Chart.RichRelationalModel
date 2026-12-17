@@ -14,7 +14,8 @@ public sealed record ChartSeriesRichRelationalModel : IChartSeriesRichRelational
             (richModel as IChartSeriesRelationalModel).Legend,
             (richModel as IChartSeriesRelationalModel).XAxisSource,
             (richModel as IChartSeriesRelationalModel).YAxisSource,
-            (richModel as IChartSeriesRelationalModel).LineType
+            (richModel as IChartSeriesRelationalModel).LineType,
+            (richModel as IChartSeriesRelationalModel).Color
         )
     { }
 
@@ -24,7 +25,8 @@ public sealed record ChartSeriesRichRelationalModel : IChartSeriesRichRelational
         IString legend,
         IString xAxisSource,
         IString yAxisSource,
-        IString lineType
+        IString lineType,
+        IString color
     )
     {
         Id = id;
@@ -33,6 +35,7 @@ public sealed record ChartSeriesRichRelationalModel : IChartSeriesRichRelational
         XAxisSource = xAxisSource;
         YAxisSource = yAxisSource;
         LineType = lineType;
+        Color = color;
     }
 
     public IGuid Id { get; }
@@ -46,4 +49,6 @@ public sealed record ChartSeriesRichRelationalModel : IChartSeriesRichRelational
     public IString YAxisSource { get; }
 
     public IString LineType { get; }
+
+    public IString Color { get; }
 }

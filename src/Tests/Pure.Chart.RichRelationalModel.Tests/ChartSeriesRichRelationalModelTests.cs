@@ -19,6 +19,7 @@ public sealed record ChartSeriesRichRelationalModelTests
             new RandomString(),
             new RandomString(),
             new RandomString(),
+            new RandomString(),
             new RandomString()
         );
 
@@ -32,6 +33,7 @@ public sealed record ChartSeriesRichRelationalModelTests
         IChartSeriesRichRelationalModel model = new ChartSeriesRichRelationalModel(
             new Guid(),
             guid,
+            new RandomString(),
             new RandomString(),
             new RandomString(),
             new RandomString(),
@@ -51,6 +53,7 @@ public sealed record ChartSeriesRichRelationalModelTests
             legend,
             new RandomString(),
             new RandomString(),
+            new RandomString(),
             new RandomString()
         );
 
@@ -66,6 +69,7 @@ public sealed record ChartSeriesRichRelationalModelTests
             new Guid(),
             new RandomString(),
             source,
+            new RandomString(),
             new RandomString(),
             new RandomString()
         );
@@ -83,6 +87,7 @@ public sealed record ChartSeriesRichRelationalModelTests
             new RandomString(),
             new RandomString(),
             source,
+            new RandomString(),
             new RandomString()
         );
 
@@ -99,10 +104,28 @@ public sealed record ChartSeriesRichRelationalModelTests
             new RandomString(),
             new RandomString(),
             new RandomString(),
-            lineType
+            lineType,
+            new RandomString()
         );
 
         Assert.Equal(lineType.TextValue, model.LineType.TextValue);
+    }
+
+    [Fact]
+    public void InitializeColorCorrectly()
+    {
+        IString color = new RandomString();
+        IChartSeriesRelationalModel model = new ChartSeriesRichRelationalModel(
+            new Guid(),
+            new Guid(),
+            new RandomString(),
+            new RandomString(),
+            new RandomString(),
+            new RandomString(),
+            color
+        );
+
+        Assert.Equal(color.TextValue, model.Color.TextValue);
     }
 
     [Fact]
@@ -111,6 +134,7 @@ public sealed record ChartSeriesRichRelationalModelTests
         IChartSeriesRichRelationalModel source = new ChartSeriesRichRelationalModel(
             new Guid(),
             new Guid(),
+            new RandomString(),
             new RandomString(),
             new RandomString(),
             new RandomString(),
@@ -130,6 +154,7 @@ public sealed record ChartSeriesRichRelationalModelTests
             new RandomString(),
             new RandomString(),
             new RandomString(),
+            new RandomString(),
             new RandomString()
         );
         IChartSeriesRichRelationalModel copy = new ChartSeriesRichRelationalModel(source);
@@ -143,6 +168,7 @@ public sealed record ChartSeriesRichRelationalModelTests
         IChartSeriesRichRelationalModel source = new ChartSeriesRichRelationalModel(
             new Guid(),
             new Guid(),
+            new RandomString(),
             new RandomString(),
             new RandomString(),
             new RandomString(),
@@ -165,6 +191,7 @@ public sealed record ChartSeriesRichRelationalModelTests
             new RandomString(),
             new RandomString(),
             new RandomString(),
+            new RandomString(),
             new RandomString()
         );
         IChartSeriesRelationalModel copy = new ChartSeriesRichRelationalModel(source);
@@ -181,6 +208,7 @@ public sealed record ChartSeriesRichRelationalModelTests
         IChartSeriesRichRelationalModel source = new ChartSeriesRichRelationalModel(
             new Guid(),
             new Guid(),
+            new RandomString(),
             new RandomString(),
             new RandomString(),
             new RandomString(),
@@ -203,6 +231,7 @@ public sealed record ChartSeriesRichRelationalModelTests
             new RandomString(),
             new RandomString(),
             new RandomString(),
+            new RandomString(),
             new RandomString()
         );
         IChartSeriesRelationalModel copy = new ChartSeriesRichRelationalModel(source);
@@ -210,6 +239,26 @@ public sealed record ChartSeriesRichRelationalModelTests
         Assert.Equal(
             ((IChartSeriesRelationalModel)source).LineType.TextValue,
             copy.LineType.TextValue
+        );
+    }
+
+    [Fact]
+    public void InitializesColorCorrectlyByCopyCtor()
+    {
+        IChartSeriesRichRelationalModel source = new ChartSeriesRichRelationalModel(
+            new Guid(),
+            new Guid(),
+            new RandomString(),
+            new RandomString(),
+            new RandomString(),
+            new RandomString(),
+            new RandomString()
+        );
+        IChartSeriesRelationalModel copy = new ChartSeriesRichRelationalModel(source);
+
+        Assert.Equal(
+            ((IChartSeriesRelationalModel)source).Color.TextValue,
+            copy.Color.TextValue
         );
     }
 }
